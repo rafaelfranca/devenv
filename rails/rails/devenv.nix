@@ -38,6 +38,10 @@
     vips
   ];
 
+  # ruby-vips opens libvips through ffi by soname (libvips.so.42). ffi
+  # searches the dynamic loader path, not pkg-config.
+  env.LD_LIBRARY_PATH = lib.makeLibraryPath [ pkgs.vips ];
+
   services.postgres = {
     enable = true;
     package = pkgs.postgresql_16;
