@@ -1,4 +1,12 @@
 { config, lib, pkgs, ... }:
+let
+  # Each checkout (main or worktree) gets its own base ports, hashed from its
+  # root into 20000-27999, below the kernel's ephemeral range. devenv up still
+  # moves to the next free port on a clash, but a checkout whose services are
+  # down then points at unused ports, not at another checkout's services.
+  rootHash = builtins.substring 0 4 (builtins.hashString "sha256" config.devenv.root);
+  basePort = 20000 + 4 * lib.mod (lib.fromHexString rootHash) 2000;
+in
 {
   languages.ruby = {
     enable = true;
@@ -50,18 +58,26 @@
   services.mysql = {
     enable = true;
     package = pkgs.mysql84;
-    settings.mysqld.port = 3307;
+    settings.mysqld = {
+      port = basePort;
+      # The X Protocol's fixed port 33060 would clash; Rails does not use it.
+      mysqlx = "OFF";
+    };
   };
 
   env.MYSQL_HOST = "127.0.0.1";
   env.MYSQL_PORT = toString config.processes.mysql.ports.main.value;
 
-  services.redis.enable = true;
+  services.redis = {
+    enable = true;
+    port = basePort + 1;
+  };
   env.REDIS_URL = "redis://127.0.0.1:${toString config.processes.redis.ports.main.value}/0";
   env.REDIS_URLS = "${config.env.REDIS_URL},redis://127.0.0.1:${toString config.processes.redis.ports.main.value}/1";
 
   services.memcached = {
     enable = true;
+    port = basePort + 2;
     startArgs = [ "-m" "1024" ];
   };
   env.MEMCACHE_SERVERS = "127.0.0.1:${toString config.processes.memcached.ports.main.value}";
