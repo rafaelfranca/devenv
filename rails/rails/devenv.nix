@@ -10,7 +10,7 @@ in
 {
   languages.ruby = {
     enable = true;
-    version = "4.0.6";
+    version = "4.0.10";
     lsp.enable = false;
   };
 
