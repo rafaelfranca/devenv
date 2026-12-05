@@ -10,7 +10,7 @@ in
 {
   languages.ruby = {
     enable = true;
-    version = "4.0.6";
+    version = "4.0.10";
     lsp.enable = false;
   };
 
@@ -52,7 +52,7 @@ in
 
   services.postgres = {
     enable = true;
-    package = pkgs.postgresql_16;
+    package = pkgs.postgresql_19;
   };
 
   services.mysql = {
