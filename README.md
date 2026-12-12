@@ -98,6 +98,21 @@ devenv shell -- bundle exec thor spec
 devenv shell -- bundle exec rubocop
 ```
 
+## Rails Contributors
+
+The `rails/rails-contributors` environment uses Ruby 3.4.13, Node.js for ExecJS, and a PostgreSQL 15 service on a port of its own per checkout. CI runs PostgreSQL 14, which nixpkgs removed at its end of life. `DATABASE_URL` points the application at the service as the `postgres` role that `config/database.yml` expects. Bundler skips the `deployment` group.
+
+Run these commands in the Rails Contributors checkout after you install `devenv-allow`:
+
+```zsh
+devenv-allow
+devenv tasks run rails-contributors:setup
+devenv up -d
+devenv shell -- bin/rails test
+```
+
+The setup task mirrors `rails/rails` into `rails.git` when it is missing, installs the gems, and prepares the database. Populate the database with `devenv shell -- bin/rails runner Repo.sync`, which takes several minutes.
+
 ## Repository layout
 
 Add a target configuration at `<org>/<repo>`:

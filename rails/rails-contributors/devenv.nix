@@ -35,7 +35,9 @@ in
     libpq
     libpq.pg_config
     libyaml
+    openssl # libgit2's HTTPS backend
     pkg-config
+    zlib
   ];
 
   # CI runs postgres:14.13; nixpkgs dropped PostgreSQL 14 at its EOL, so use
