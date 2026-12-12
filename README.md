@@ -100,7 +100,7 @@ devenv shell -- bundle exec rubocop
 
 ## Rails Contributors
 
-The `rails/rails-contributors` environment uses the Ruby version in the checkout's `.ruby-version`, Node.js for ExecJS, and a PostgreSQL 15 service on a port of its own per checkout. CI runs PostgreSQL 14, which nixpkgs removed at its end of life. `DATABASE_URL` points the application at the service as the `postgres` role that `config/database.yml` expects. Bundler skips the `deployment` group. After a Ruby upgrade, run `devenv update nixpkgs-ruby` if the new version is newer than the locked nixpkgs-ruby.
+The `rails/rails-contributors` environment uses the Ruby version in the checkout's `.ruby-version`, Node.js for ExecJS, and a PostgreSQL 16 service on a port of its own per checkout, the major version production and CI run. Moving an existing checkout to a new major needs a fresh data directory: stop its processes, delete `.devenv/state/postgres` and run `rails-contributors:setup` again. `DATABASE_URL` points the application at the service as the `postgres` role that `config/database.yml` expects. Bundler skips the `deployment` group. After a Ruby upgrade, run `devenv update nixpkgs-ruby` if the new version is newer than the locked nixpkgs-ruby.
 
 Run these commands in the Rails Contributors checkout after you install `devenv-allow`:
 
