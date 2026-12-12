@@ -40,11 +40,10 @@ in
     zlib
   ];
 
-  # CI runs postgres:14.13; nixpkgs dropped PostgreSQL 14 at its EOL, so use
-  # the oldest supported major.
+  # Production runs PostgreSQL 16; CI matches it.
   services.postgres = {
     enable = true;
-    package = pkgs.postgresql_15;
+    package = pkgs.postgresql_16;
     listen_addresses = "127.0.0.1";
     port = basePort;
     # config/database.yml connects as postgres, like CI and Docker.
