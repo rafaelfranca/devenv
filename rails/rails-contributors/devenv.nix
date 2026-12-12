@@ -26,13 +26,6 @@ in
   # would compile libsodium.
   env.BUNDLE_WITHOUT = "deployment";
 
-  # uglifier and coffee-rails run through ExecJS.
-  languages.javascript = {
-    enable = true;
-    package = pkgs.nodejs_24;
-    lsp.enable = false;
-  };
-
   packages = with pkgs; [
     cmake # rugged builds its bundled libgit2
     git
