@@ -107,11 +107,10 @@ Run these commands in the Rails Contributors checkout after you install `devenv-
 ```zsh
 devenv-allow
 devenv tasks run rails-contributors:setup
-devenv up -d
-devenv shell -- bin/rails test
+devenv tasks run rails-contributors:test
 ```
 
-The setup task mirrors `rails/rails` into `rails.git` when it is missing, installs the gems, and prepares the database. Populate the database with `devenv shell -- bin/rails runner Repo.sync`, which takes several minutes.
+The setup task mirrors `rails/rails` into `rails.git` when it is missing, installs the gems, and prepares the database. The test task installs gems the lockfile added, starts PostgreSQL, prepares the test database, runs the suite, and stops PostgreSQL again. Populate the database with `devenv shell -- bin/rails runner Repo.sync`, which takes several minutes.
 
 ## Repository layout
 

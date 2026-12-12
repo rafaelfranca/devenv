@@ -69,4 +69,15 @@ in
       bin/rails db:prepare
     '';
   };
+
+  # Runs the whole suite (seconds) with PostgreSQL up only for the run.
+  tasks."rails-contributors:test" = {
+    after = [ "devenv:processes:postgres@ready" ];
+    exec = ''
+      set -euo pipefail
+      bundle check >/dev/null || BUNDLE_FROZEN=true bundle install
+      RAILS_ENV=test bin/rails db:prepare
+      bin/rails test
+    '';
+  };
 }
