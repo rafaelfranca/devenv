@@ -10,6 +10,10 @@ in
     enable = true;
     versionFile = config.devenv.root + "/.ruby-version";
     lsp.enable = false;
+    # Use the Bundler that ships with Ruby: it switches to the version in
+    # Gemfile.lock's BUNDLED WITH, which nixpkgs' bundler neither does nor
+    # matches (it rewrites the lockfile and resolves gems for an older one).
+    bundler.enable = false;
   };
 
   # Native gems must not be reused after the Ruby package changes.
