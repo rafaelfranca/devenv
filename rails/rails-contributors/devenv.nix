@@ -8,7 +8,7 @@ in
 {
   languages.ruby = {
     enable = true;
-    version = "3.4.13";
+    versionFile = config.devenv.root + "/.ruby-version";
     lsp.enable = false;
   };
 
