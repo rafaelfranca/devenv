@@ -10,6 +10,10 @@ in
     enable = true;
     versionFile = config.devenv.root + "/.ruby-version";
     lsp.enable = false;
+    # Use the Bundler that ships with Ruby: it switches to the version in
+    # Gemfile.lock's BUNDLED WITH, which nixpkgs' bundler neither does nor
+    # matches (it rewrites the lockfile and resolves gems for an older one).
+    bundler.enable = false;
   };
 
   # Native gems must not be reused after the Ruby package changes.
@@ -21,13 +25,6 @@ in
   # Capistrano and its SSH gems, only needed to deploy; rbnacl-libsodium
   # would compile libsodium.
   env.BUNDLE_WITHOUT = "deployment";
-
-  # uglifier and coffee-rails run through ExecJS.
-  languages.javascript = {
-    enable = true;
-    package = pkgs.nodejs_24;
-    lsp.enable = false;
-  };
 
   packages = with pkgs; [
     cmake # rugged builds its bundled libgit2
