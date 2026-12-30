@@ -100,7 +100,7 @@ devenv shell -- bundle exec rubocop
 
 ## Rails Contributors
 
-The `rails/rails-contributors` environment uses the Ruby version in the checkout's `.ruby-version` and a PostgreSQL 16 service on a port of its own per checkout, the major version production and CI run. Moving an existing checkout to a new major needs a fresh data directory: stop its processes, delete `.devenv/state/postgres` and run `rails-contributors:setup` again. `DATABASE_URL` points the application at the service as the `postgres` role that `config/database.yml` expects. Bundler skips the `deployment` group. After a Ruby upgrade, run `devenv update nixpkgs-ruby` if the new version is newer than the locked nixpkgs-ruby.
+The `rails/rails-contributors` environment uses the Ruby version in the checkout's `.ruby-version`. The application keeps its SQLite databases in the checkout's `storage` directory, so there is no service to start. Bundler skips the `deployment` group. After a Ruby upgrade, run `devenv update nixpkgs-ruby` if the new version is newer than the locked nixpkgs-ruby.
 
 Run these commands in the Rails Contributors checkout after you install `devenv-allow`:
 
@@ -110,7 +110,7 @@ devenv tasks run rails-contributors:setup
 devenv tasks run rails-contributors:test
 ```
 
-The setup task mirrors `rails/rails` into `rails.git` when it is missing, installs the gems, and prepares the database. The test task installs gems the lockfile added, starts PostgreSQL, prepares the test database, runs the suite, and stops PostgreSQL again. Populate the database with `devenv shell -- bin/rails runner Repo.sync`, which takes several minutes.
+The setup task mirrors `rails/rails` into `rails.git` when it is missing, installs the gems, and prepares the database. The test task installs gems the lockfile added, prepares the test database, and runs the suite. Populate the database with `devenv shell -- bin/rails runner Repo.sync`, which takes several minutes.
 
 ## Repository layout
 
