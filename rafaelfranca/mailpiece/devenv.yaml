@@ -1,0 +1,12 @@
+# Pinned here, as each checkout makes its own devenv.lock: all of them then get
+# the same versions. An input's own inputs follow from its revision.
+inputs:
+  devenv:
+    url: github:cachix/devenv/7eea846eea54dd2e2c5dcc03739ee8c1dc90283e?dir=src/modules # v2.5.0
+  nixpkgs:
+    url: github:cachix/devenv-nixpkgs/b85fb0e0ef73cf33bd9411b5cb0329e107265c8d # rolling
+  nixpkgs-ruby:
+    url: github:bobvanderlinden/nixpkgs-ruby/5c78baa5fe81772bec6a41f9d12ea1cfce457fe6 # Ruby 4.1.0
+    inputs:
+      nixpkgs:
+        follows: nixpkgs
