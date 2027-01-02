@@ -98,6 +98,20 @@ devenv shell -- bundle exec thor spec
 devenv shell -- bundle exec rubocop
 ```
 
+## Mailpiece
+
+The Mailpiece environment uses Ruby 4.1.0, which has both YJIT and ZJIT, and stores installed gems in the devenv state directory. Its setup task installs the locked dependencies without changing `Gemfile.lock`. The first setup on a machine can take several minutes, as it may build Ruby.
+
+Run these commands in the Mailpiece checkout after you install `devenv-allow`:
+
+```zsh
+devenv-allow
+devenv tasks run mailpiece:setup
+devenv shell -- bundle exec rake
+```
+
+`devenv.yaml` pins the commit of each input, so every checkout gets the same versions. To update one, change its commit there.
+
 ## Rails Contributors
 
 The `rails/rails-contributors` environment uses the Ruby version in the checkout's `.ruby-version`. The application keeps its SQLite databases in the checkout's `storage` directory, so there is no service to start. Bundler skips the `deployment` group. After a Ruby upgrade, run `devenv update nixpkgs-ruby` if the new version is newer than the locked nixpkgs-ruby.
